@@ -1,0 +1,312 @@
+{
+  "programs": 11,
+  "partners": 51,
+  "partner_links": 60,
+  "with_endowment": 7,
+  "endowment_keys_unmatched": [],
+  "by_area": {
+    "arts": {
+      "programs": 4,
+      "partners": 25,
+      "stated_total": 25000000,
+      "programs_with_total": 3
+    },
+    "env": {
+      "programs": 2,
+      "partners": 7,
+      "stated_total": 18000000,
+      "programs_with_total": 1
+    },
+    "child": {
+      "programs": 1,
+      "partners": 2,
+      "stated_total": 33000000,
+      "programs_with_total": 1
+    },
+    "med": {
+      "programs": 3,
+      "partners": 12,
+      "stated_total": 12100000,
+      "programs_with_total": 1
+    },
+    "tech": {
+      "programs": 1,
+      "partners": 9,
+      "stated_total": 500000000,
+      "programs_with_total": 1
+    }
+  },
+  "arts_share_of_partners": 49,
+  "programs_with_stated_total": 7,
+  "sum_stated_totals": 588100000,
+  "humanity_ai_share_of_stated": 85,
+  "humanity_ai_vs_all_others": 5.7,
+  "others_sum": 88100000,
+  "per_program": [
+    {
+      "id": "runyon",
+      "year": 2010,
+      "area": "med",
+      "partners": 1,
+      "total": null,
+      "per_funder": null
+    },
+    {
+      "id": "crf",
+      "year": 2017,
+      "area": "env",
+      "partners": 2,
+      "total": null,
+      "per_funder": null
+    },
+    {
+      "id": "jazzroad",
+      "year": 2018,
+      "area": "arts",
+      "partners": 1,
+      "total": null,
+      "per_funder": null
+    },
+    {
+      "id": "artistrelief",
+      "year": 2020,
+      "area": "arts",
+      "partners": 23,
+      "total": 10000000,
+      "per_funder": 416667
+    },
+    {
+      "id": "frcs",
+      "year": 2021,
+      "area": "med",
+      "partners": 5,
+      "total": 12100000,
+      "per_funder": 2016667
+    },
+    {
+      "id": "alpf",
+      "year": 2021,
+      "area": "env",
+      "partners": 5,
+      "total": 18000000,
+      "per_funder": 3000000
+    },
+    {
+      "id": "optin",
+      "year": 2024,
+      "area": "child",
+      "partners": 2,
+      "total": 33000000,
+      "per_funder": 11000000
+    },
+    {
+      "id": "blueprint",
+      "year": 2025,
+      "area": "med",
+      "partners": 8,
+      "total": null,
+      "per_funder": null
+    },
+    {
+      "id": "humanityai",
+      "year": 2025,
+      "area": "tech",
+      "partners": 9,
+      "total": 500000000,
+      "per_funder": 50000000
+    },
+    {
+      "id": "amt",
+      "year": 2026,
+      "area": "arts",
+      "partners": 3,
+      "total": 11000000,
+      "per_funder": 2750000
+    },
+    {
+      "id": "fordtech",
+      "year": 2026,
+      "area": "arts",
+      "partners": 1,
+      "total": 4000000,
+      "per_funder": 2000000
+    }
+  ],
+  "repeat_partners": [
+    {
+      "name": "Ford Foundation",
+      "programs": [
+        "artistrelief",
+        "humanityai",
+        "amt",
+        "fordtech"
+      ],
+      "areas": [
+        "arts",
+        "tech"
+      ]
+    },
+    {
+      "name": "Mellon Foundation",
+      "programs": [
+        "jazzroad",
+        "artistrelief",
+        "humanityai"
+      ],
+      "areas": [
+        "arts",
+        "tech"
+      ]
+    },
+    {
+      "name": "MacArthur Foundation",
+      "programs": [
+        "crf",
+        "humanityai"
+      ],
+      "areas": [
+        "env",
+        "tech"
+      ]
+    },
+    {
+      "name": "American Heart Association",
+      "programs": [
+        "frcs",
+        "blueprint"
+      ],
+      "areas": [
+        "med"
+      ]
+    },
+    {
+      "name": "Burroughs Wellcome Fund",
+      "programs": [
+        "frcs",
+        "blueprint"
+      ],
+      "areas": [
+        "med"
+      ]
+    },
+    {
+      "name": "Mozilla Foundation",
+      "programs": [
+        "humanityai",
+        "amt"
+      ],
+      "areas": [
+        "tech",
+        "arts"
+      ]
+    }
+  ],
+  "multi_area_partners": [
+    {
+      "name": "MacArthur Foundation",
+      "areas": [
+        "env",
+        "tech"
+      ]
+    },
+    {
+      "name": "Mellon Foundation",
+      "areas": [
+        "arts",
+        "tech"
+      ]
+    },
+    {
+      "name": "Ford Foundation",
+      "areas": [
+        "arts",
+        "tech"
+      ]
+    },
+    {
+      "name": "Mozilla Foundation",
+      "areas": [
+        "tech",
+        "arts"
+      ]
+    }
+  ],
+  "cumulative_by_year": {
+    "2008": {
+      "programs": 0,
+      "partners": 0
+    },
+    "2009": {
+      "programs": 0,
+      "partners": 0
+    },
+    "2010": {
+      "programs": 1,
+      "partners": 1
+    },
+    "2011": {
+      "programs": 1,
+      "partners": 1
+    },
+    "2012": {
+      "programs": 1,
+      "partners": 1
+    },
+    "2013": {
+      "programs": 1,
+      "partners": 1
+    },
+    "2014": {
+      "programs": 1,
+      "partners": 1
+    },
+    "2015": {
+      "programs": 1,
+      "partners": 1
+    },
+    "2016": {
+      "programs": 1,
+      "partners": 1
+    },
+    "2017": {
+      "programs": 2,
+      "partners": 3
+    },
+    "2018": {
+      "programs": 3,
+      "partners": 4
+    },
+    "2019": {
+      "programs": 3,
+      "partners": 4
+    },
+    "2020": {
+      "programs": 4,
+      "partners": 26
+    },
+    "2021": {
+      "programs": 6,
+      "partners": 36
+    },
+    "2022": {
+      "programs": 6,
+      "partners": 36
+    },
+    "2023": {
+      "programs": 6,
+      "partners": 36
+    },
+    "2024": {
+      "programs": 7,
+      "partners": 38
+    },
+    "2025": {
+      "programs": 9,
+      "partners": 50
+    },
+    "2026": {
+      "programs": 11,
+      "partners": 51
+    }
+  }
+}

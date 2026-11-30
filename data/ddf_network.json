@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "title": "Doris Duke Foundation collaborative funding network",
+    "compiled": "2026-11-30",
+    "scope": "Multi-funder programs in which the Doris Duke Foundation (DDF, formerly Doris Duke Charitable Foundation) is a named funder, found in public announcements. Grantee organizations, administrators and convenings without co-funding are excluded.",
+    "endowment_source": "Wikipedia, 'List of wealthiest charitable foundations' (accessed 2026-11-30). Figures are rounded and their as-of years differ by foundation (e.g. Ford 2017, Hewlett 2016). Blank = no figure found in that source; nothing was estimated.",
+    "funding_note": "program_total = the whole program's announced size. ddf_contribution / partner contributions are listed only where a source states them separately."
+  },
+  "areas": [
+    { "id": "arts", "name": "Arts" },
+    { "id": "env", "name": "Environment" },
+    { "id": "child", "name": "Child well-being" },
+    { "id": "med", "name": "Medical research" },
+    { "id": "tech", "name": "Technology & society" }
+  ],
+  "programs": [
+    {
+      "id": "runyon", "name": "Doris Duke–Damon Runyon Clinical Investigator Award", "short": "Damon Runyon Award",
+      "year": 2010, "area": "med",
+      "program_total": null, "program_total_note": "Per-award value $486,000 over three years plus up to $100,000 of loan repayment; no program total stated.",
+      "ddf_contribution": null,
+      "partners": ["Damon Runyon Cancer Research Foundation"],
+      "source": "https://www.eurekalert.org/pub_releases/2010-07/drcr-dra063010.php"
+    },
+    {
+      "id": "crf", "name": "Climate Resilience Fund — Partners Alliance", "short": "Climate Resilience Fund",
+      "year": 2017, "area": "env",
+      "program_total": null, "program_total_note": "No amounts stated. DDF joined MacArthur in the Partners Alliance in early 2017; Kresge enabled the fund's concept.",
+      "ddf_contribution": null,
+      "partners": ["MacArthur Foundation", "Kresge Foundation"],
+      "source": "https://flatworm-llama-hdsm.squarespace.com/about-us"
+    },
+    {
+      "id": "jazzroad", "name": "Jazz Road (South Arts)", "short": "Jazz Road",
+      "year": 2018, "area": "arts",
+      "program_total": null, "program_total_note": "Program total not stated; DDF gave $3.5M in lead funding.",
+      "ddf_contribution": 3500000,
+      "partners": ["Mellon Foundation"],
+      "source": "https://www.ddcf.org/globalassets/news-and-publications/2018-news-and-publications/ddcf-jazz-road-south-arts-announcement.pdf"
+    },
+    {
+      "id": "artistrelief", "name": "Artist Relief (COVID-19 emergency fund)", "short": "Artist Relief",
+      "year": 2020, "area": "arts",
+      "program_total": 10000000, "program_total_note": "$5M seed from Mellon matched by $5M from the other foundations.",
+      "ddf_contribution": null,
+      "partner_contributions": { "Mellon Foundation": 5000000 },
+      "partners": ["7|G Foundation", "Adolph and Esther Gottlieb Foundation", "Amazon Literary Partnership", "Andy Warhol Foundation for the Visual Arts", "Arison Arts Foundation", "Emily Hall Tremaine Foundation", "Ford Foundation", "Helen Frankenthaler Foundation", "Jerome Foundation", "Joan Mitchell Foundation", "Knight Foundation", "Kraus Family Foundation", "LeRoy Neiman and Janet Byrne Neiman Foundation", "Metabolic Studio", "Mike Kelley Foundation for the Arts", "Pritzker Pucker Family Foundation", "Richard Salomon Family Foundation", "Robert Rauschenberg Foundation", "Sue Hostetler and Beau Wrigley Family Foundation", "Teiger Foundation", "Wallace Foundation", "Willem de Kooning Foundation", "Mellon Foundation"],
+      "source": "https://www.joanmitchellfoundation.org/uploads/pdf/Artist-Relief_Press-Release-20200408.pdf"
+    },
+    {
+      "id": "frcs", "name": "COVID-19 Fund to Retain Clinical Scientists", "short": "Fund to Retain Clinical Scientists",
+      "year": 2021, "area": "med",
+      "program_total": 12100000, "program_total_note": "$12.1M awarded to 22 medical schools ($550,000 each) in Nov 2021; the June 2021 call announced up to $10M.",
+      "ddf_contribution": null,
+      "partners": ["American Heart Association", "Burroughs Wellcome Fund", "John Templeton Foundation", "Rita Allen Foundation", "Walder Foundation"],
+      "source": "https://www.beckershospitalreview.com/hospital-physician-relationships/22-medical-schools-awarded-12-1m-in-grants-to-promote-clinician-retention-diversity.html"
+    },
+    {
+      "id": "alpf", "name": "Appalachian Landscapes Protection Fund (Open Space Institute)", "short": "Appalachian Landscapes Fund",
+      "year": 2021, "area": "env",
+      "program_total": 18000000, "program_total_note": "$18M goal; $12M raised at announcement. Two anonymous funders are not shown.",
+      "ddf_contribution": 6000000,
+      "partners": ["Lyndhurst Foundation", "William Penn Foundation", "Jane's Trust", "Tucker Foundation", "Riverview Foundation"],
+      "source": "https://david-callahan-hfwl.squarespace.com/home/2021/4/2/a-new-fund-seeks-to-preserve-the-appalachians-and-capture-carbon-in-the-process"
+    },
+    {
+      "id": "optin", "name": "OPT-In for Families (Opportunities for Prevention & Transformation)", "short": "OPT-In for Families",
+      "year": 2024, "area": "child",
+      "program_total": 33000000, "program_total_note": "$33M over three years.",
+      "ddf_contribution": null,
+      "partners": ["The Duke Endowment", "Aviv Foundation"],
+      "source": "https://www.insidephilanthropy.com/home/2024-4-15-the-doris-duke-charitable-foundation-stands-up-an-initiative-to-transform-the-child-welfare-system"
+    },
+    {
+      "id": "blueprint", "name": "A New Blueprint for Progress (Collective to Strengthen Pathways for Health Research)", "short": "New Blueprint for Progress",
+      "year": 2025, "area": "med",
+      "program_total": null, "program_total_note": "No amount stated. The page also mentions unnamed 'additional philanthropic partners'.",
+      "ddf_contribution": null,
+      "partners": ["Burroughs Wellcome Fund", "Dana Foundation", "Donaghue Foundation", "Prebys Foundation", "Robertson Foundation", "American Cancer Society", "American Heart Association", "Susan G. Komen"],
+      "source": "https://www.dorisduke.org/grants/projects/a-new-blueprint-for-progress"
+    },
+    {
+      "id": "humanityai", "name": "Humanity AI", "short": "Humanity AI",
+      "year": 2025, "area": "tech",
+      "program_total": 500000000, "program_total_note": "$500M over five years from ten foundations; individual shares not disclosed.",
+      "ddf_contribution": null,
+      "partners": ["Ford Foundation", "Lumina Foundation", "Kapor Foundation", "MacArthur Foundation", "Mellon Foundation", "Mozilla Foundation", "Omidyar Network", "David and Lucile Packard Foundation", "Siegel Family Endowment"],
+      "source": "https://www.macfound.org/press/press-releases/humanity-ai-commits-500-million-to-build-a-people-centered-future-for-ai"
+    },
+    {
+      "id": "amt", "name": "Artists Make Technology", "short": "Artists Make Technology",
+      "year": 2026, "area": "arts",
+      "program_total": 11000000, "program_total_note": "$11M goal over three years; $6.5M committed by the four foundations at launch (Jan 2026).",
+      "ddf_contribution": null,
+      "partners": ["Mozilla Foundation", "William and Flora Hewlett Foundation", "Ford Foundation"],
+      "source": "https://www.dorisduke.org/news/doris-duke-foundation-and-mozilla-foundation-announce-usd6-5m-commitment-to-ensure-performing-artists-are-at-the-center-of-technology-innovation"
+    },
+    {
+      "id": "fordtech", "name": "Performing arts technology grants with the Ford Foundation", "short": "Arts-tech grants with Ford",
+      "year": 2026, "area": "arts",
+      "program_total": 4000000, "program_total_note": "'More than $4 million' over five years to six grantees (July 2026).",
+      "ddf_contribution": null,
+      "partners": ["Ford Foundation"],
+      "source": "https://www.americantheatre.org/2026/07/06/duke-partners-with-ford-to-fund-performing-arts-tech-innovation/"
+    }
+  ],
+  "endowments": {
+    "Ford Foundation": { "value": 13700000000, "asof": "2017" },
+    "William and Flora Hewlett Foundation": { "value": 13300000000, "asof": "2016" },
+    "David and Lucile Packard Foundation": { "value": 6300000000, "asof": "n.d." },
+    "Mellon Foundation": { "value": 6200000000, "asof": "n.d." },
+    "MacArthur Foundation": { "value": 6000000000, "asof": "n.d." },
+    "Kresge Foundation": { "value": 3600000000, "asof": "n.d." },
+    "The Duke Endowment": { "value": 3400000000, "asof": "n.d." }
+  },
+  "partner_types": {
+    "American Cancer Society": "Health nonprofit",
+    "American Heart Association": "Health nonprofit",
+    "Susan G. Komen": "Health nonprofit",
+    "Amazon Literary Partnership": "Corporate giving program",
+    "Mozilla Foundation": "Nonprofit (tech)",
+    "Omidyar Network": "Philanthropic investment firm"
+  }
+}

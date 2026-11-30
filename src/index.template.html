@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Doris Duke Constellation</title>
+<meta name="description" content="An interactive visual story of the Doris Duke Foundation's collaborative funding partners, 2010–2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0f1a;
+  --bg-2: #121829;
+  --bg-3: #1a2236;
+  --line: #2a3350;
+  --text: #eef1f7;
+  --text-2: #a3abbf;
+  --text-3: #737c93;
+  --focus: #ffd36b;
+  --arts: #e76624;
+  --tech: #9887ef;
+  --env: #00a888;
+  --child: #d28e05;
+  --med: #338ced;
+  --ddf: #ffffff;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: #9cc7ff; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--focus); color: #000; padding: 8px 12px; border-radius: 6px; z-index: 50; }
+.skip:focus { top: 12px; }
+
+/* top bar */
+.topbar { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: rgba(11,15,26,.82); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.topbar .brand { white-space: nowrap; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 17px; margin-right: auto; color: var(--text); text-decoration: none; }
+.topbar nav { display: flex; gap: 4px; }
+.topbar nav a { color: var(--text-2); text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; }
+.topbar nav a:hover, .topbar nav a[aria-current="true"] { color: var(--text); background: var(--bg-3); }
+.progress { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--focus); width: 0; }
+@media (max-width: 640px) { .topbar nav a.opt { display: none; } .topbar { padding: 10px 12px; gap: 8px; } .topbar .brand { font-size: 15px; } .topbar nav a { white-space: nowrap; } .brand .bl { display: none; } .topbar nav a { padding: 6px 6px; font-size: 13px; } .topbar .long { display: none; } }
+@media (min-width: 641px) { .topbar .short { display: none; } }
+
+/* hero */
+.hero { min-height: 92vh; display: grid; place-items: center; text-align: center; padding: 96px 20px 40px; position: relative; overflow: hidden; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+.hero .inner { position: relative; max-width: 720px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--text-2); }
+h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(36px, 6vw, 64px); line-height: 1.05; margin: 12px 0 16px; }
+.lede { font-size: clamp(17px, 2vw, 20px); color: var(--text-2); margin: 0 auto 28px; max-width: 600px; }
+.hero .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn { appearance: none; border: 1px solid var(--line); background: var(--bg-3); color: var(--text); font: 500 15px Inter, sans-serif; padding: 10px 16px; border-radius: 999px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.btn:hover { border-color: #46507a; }
+.btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.howto { margin-top: 28px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; color: var(--text-2); font-size: 14px; }
+.howto span { display: inline-flex; align-items: center; gap: 8px; }
+.scrollcue { margin-top: 36px; color: var(--text-3); font-size: 13px; animation: bob 2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(6px); } }
+
+/* legend */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--text-2); align-items: center; }
+.legend .sw { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+.legend .key { display: inline-flex; align-items: center; }
+.legend .ring { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--text-2); display: inline-block; margin-right: 6px; }
+.legend .split { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 6px; background: linear-gradient(90deg, var(--arts) 50%, var(--tech) 50%); }
+
+/* scrolly */
+.part-head { max-width: 1180px; margin: 0 auto; padding: 72px 20px 8px; }
+.part-head .eyebrow { color: var(--focus); }
+.part-head h2 { font-family: Fraunces, Georgia, serif; font-size: clamp(26px, 3.4vw, 38px); margin: 6px 0 8px; font-weight: 600; }
+.part-head p { color: var(--text-2); max-width: 640px; margin: 0; }
+.scrolly { position: relative; display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 32px; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.steps { position: relative; z-index: 2; padding: 30vh 0 50vh; }
+.step { min-height: 75vh; display: flex; align-items: center; }
+.card { background: rgba(18,24,41,.94); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity: .35; transition: opacity .4s; width: 100%; }
+.step.active .card { opacity: 1; }
+.card .tag { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); margin-bottom: 6px; }
+.card h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.2; margin: 0 0 8px; }
+.card p { margin: 0 0 8px; color: #d4d9e6; font-size: 15.5px; }
+.card p:last-child { margin-bottom: 0; }
+.card .src { font-size: 12.5px; color: var(--text-3); }
+.card b { color: var(--text); }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 2px 8px; border-radius: 999px; background: var(--bg-3); color: var(--text); white-space: nowrap; }
+.chip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.graphic { position: sticky; top: 56px; height: calc(100vh - 56px); display: flex; flex-direction: column; }
+.graphic .chart { flex: 1; min-height: 0; position: relative; }
+.counters { display: flex; gap: 22px; padding: 12px 4px 4px; }
+.counter .num { font-family: Fraunces, Georgia, serif; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.counter .lab { font-size: 12px; color: var(--text-2); text-transform: uppercase; letter-spacing: .08em; }
+.graphic .legend { padding: 4px 4px 12px; }
+
+/* minibars inside cards */
+.minibars { margin: 10px 0 6px; display: grid; gap: 5px; }
+.mb { display: grid; grid-template-columns: 128px 1fr auto; gap: 8px; align-items: center; font-size: 12.5px; color: var(--text-2); }
+.mb .bar { height: 10px; border-radius: 0 4px 4px 0; min-width: 2px; }
+.mb .val { color: var(--text); font-variant-numeric: tabular-nums; }
+.mb.hl .name { color: var(--text); font-weight: 600; }
+
+/* svg */
+svg.constellation { width: 100%; height: 100%; display: block; touch-action: none; }
+.yearring { fill: none; stroke: var(--line); stroke-dasharray: 2 4; }
+.yearlab { fill: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+.sectorlab { font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.link { stroke: #8a94b4; stroke-opacity: .16; stroke-width: 1; transition: stroke-opacity .5s; }
+.node { cursor: pointer; transition: opacity .5s; }
+.node .hit { fill: transparent; }
+.node.dim { opacity: .12; }
+.node.hidden { opacity: 0; pointer-events: none; }
+.link.dim { stroke-opacity: .03; }
+.link.hl { stroke-opacity: .5; }
+.link.hidden { stroke-opacity: 0; }
+.node.sel .core, .node.sel .halo { stroke: var(--focus); stroke-width: 2.5; }
+.node.cmp .core, .node.cmp .halo { stroke: #fff; stroke-width: 2.5; stroke-dasharray: 3 2; }
+.nlabel { fill: var(--text); font-size: 12px; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; transition: opacity .4s; }
+.ddf-core { fill: #fff; }
+.ddf-glow { fill: url(#ddfglow); }
+.ddf-lab { fill: var(--text); font-weight: 600; font-size: 13px; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+
+.tooltip { position: fixed; z-index: 60; pointer-events: none; background: #f4f6fb; color: #121829; border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.4; max-width: 270px; box-shadow: 0 8px 24px rgba(0,0,0,.4); opacity: 0; transition: opacity .15s; }
+.tooltip.on { opacity: 1; }
+.tooltip b { font-size: 14px; display: block; margin-bottom: 2px; }
+.tooltip .tt-row { color: #4a5268; }
+.tooltip .tt-hint { color: #6b7389; font-size: 12px; margin-top: 4px; }
+
+/* explore */
+#explore { max-width: 1280px; margin: 0 auto; padding: 0 20px 40px; }
+.filters summary { cursor: pointer; font-weight: 600; padding: 10px 0 0; list-style: none; display: none; }
+.filters summary::-webkit-details-marker { display: none; }
+#filtercount { color: var(--focus); font-weight: 500; font-size: 13px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin: 18px 0 12px; }
+.ctl { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-2); }
+.ctl label, .ctl .lab { font-size: 12px; color: var(--text-2); }
+input[type="search"], select { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; font: 14px Inter, sans-serif; min-height: 40px; }
+input[type="search"] { width: 210px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tog { appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--text-2); border-radius: 999px; padding: 7px 11px; font: 500 13px Inter, sans-serif; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; min-height: 36px; }
+.tog i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.tog[aria-pressed="true"] { color: var(--text); background: var(--bg-3); border-color: #5a6590; }
+.tog[aria-pressed="false"] i { opacity: .3; }
+input[type="range"] { width: 170px; accent-color: var(--focus); }
+.yearout { color: var(--text); font-variant-numeric: tabular-nums; }
+.explore-grid { display: grid; grid-template-columns: 1fr 340px; gap: 14px; }
+.explore-chart { position: relative; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); height: min(78vh, 760px); min-height: 460px; overflow: hidden; }
+.zoombar { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 3; }
+.zoombar button { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 18px; cursor: pointer; }
+.chart-hint { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: var(--text-3); z-index: 3; pointer-events: none; }
+.chart-status { position: absolute; left: 12px; top: 10px; font-size: 13px; color: var(--text-2); z-index: 3; }
+.panel { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; height: min(78vh, 760px); min-height: 460px; overflow: auto; }
+.panel h3 { font-family: Fraunces, Georgia, serif; font-size: 20px; margin: 0 0 4px; font-weight: 600; }
+.panel .muted { color: var(--text-2); font-size: 13.5px; }
+.panel h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-2); margin: 16px 0 6px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13.5px; margin: 10px 0; }
+.facts dt { color: var(--text-2); }
+.facts dd { margin: 0; }
+.prog { border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; font-size: 13.5px; }
+.prog .pn { font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.prog .pm { color: var(--text-2); font-size: 12.5px; margin-top: 2px; }
+.prog button { margin-top: 6px; }
+.linkbtn { background: none; border: none; color: #9cc7ff; font: inherit; font-size: 12.5px; padding: 0; cursor: pointer; text-decoration: underline; }
+.cmpcols { display: grid; gap: 8px; }
+.cmpbox { border-radius: 8px; padding: 9px 11px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; }
+.cmpbox h5 { margin: 0 0 4px; font-size: 12px; color: var(--text-2); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.cmpbox ul { margin: 0; padding-left: 18px; }
+.empty-hint { color: var(--text-2); font-size: 14px; }
+.empty-hint ol { padding-left: 18px; }
+.legend-explore { margin: 0 0 6px; }
+
+/* notes */
+.notes { max-width: 860px; margin: 0 auto; padding: 30px 20px 80px; color: #cfd5e3; }
+.notes h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 28px; }
+.notes h3 { font-size: 16px; margin-top: 22px; }
+.notes li { margin: 4px 0; }
+table.data { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
+table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+table.data th { color: var(--text-2); font-weight: 600; font-size: 12.5px; }
+table.data td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+footer { border-top: 1px solid var(--line); padding: 20px; text-align: center; color: var(--text-3); font-size: 13px; }
+
+/* mobile */
+@media (max-width: 860px) {
+  .scrolly { display: flex; flex-direction: column; padding: 0; }
+  .graphic { order: -1; top: 48px; height: calc(100svh - 48px); z-index: 1; padding: 0 8px; margin: 0; }
+  .counters { gap: 16px; padding: 8px 4px 0; }
+  .counter .num { font-size: 22px; }
+  .graphic .legend { font-size: 11.5px; gap: 4px 10px; padding-bottom: 6px; }
+  .steps { padding: 40vh 12px 30vh; z-index: 2; margin-top: calc(-100svh + 48px); }
+  .step { min-height: 92vh; align-items: flex-end; padding-bottom: 2vh; }
+  .card { background: rgba(18,24,41,.97); padding: 14px 16px; }
+  .card p { font-size: 15px; }
+  .card { opacity: .0; }
+  .step.active .card { opacity: 1; }
+  .explore-grid { grid-template-columns: 1fr; }
+  .filters summary { display: block; border: 1px solid var(--line); background: var(--bg-2); border-radius: var(--radius); padding: 12px 14px; margin-top: 12px; }
+  .filters summary::after { content: ' ▾'; color: var(--text-2); }
+  .filters[open] summary::after { content: ' ▴'; }
+  .explore-chart { height: 64vh; min-height: 380px; }
+  .panel { height: auto; min-height: 0; max-height: none; }
+  input[type="search"] { width: 100%; }
+  .ctl { flex: 1 1 140px; }
+  .ctl.search { flex-basis: 100%; }
+  .mb { grid-template-columns: 104px 1fr auto; }
+  .minibars .mb:nth-child(n+6) { display: none; }
+  .minibars::after { content: 'Top 5 shown on small screens'; font-size: 11.5px; color: var(--text-3); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#explore">Skip the story and explore the data</a>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="bl">The </span>Doris Duke<span class="bl"> Constellation</span></a>
+  <nav aria-label="Sections">
+    <a href="#part1" class="opt">1 · Growth</a>
+    <a href="#part2" class="opt">2 · Findings</a>
+    <a href="#explore"><span class="long">3 · </span>Explore</a>
+    <a href="how-claude-built-this.html"><span class="long">How Claude built this</span><span class="short">How it was built</span></a>
+  </nav>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="title">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="inner">
+    <div class="eyebrow">A visual story · 2010–2026</div>
+    <h1 id="title">Who funds alongside the Doris Duke Foundation?</h1>
+    <p class="lede">The foundation sits at the centre. Each dot around it is a partner that put money into a shared program with it. Scroll to watch the network grow, see what it reveals, then explore it yourself.</p>
+    <div class="actions">
+      <a class="btn primary" href="#part1">Start the story ↓</a>
+      <a class="btn" href="#explore">Skip to explore</a>
+    </div>
+    <div class="howto" aria-label="How to read the dots">
+      <span><span class="sw" style="width:10px;height:10px;border-radius:50%;background:var(--arts);display:inline-block"></span>Colour = funding area</span>
+      <span><span style="width:16px;height:16px;border-radius:50%;background:#8a94b4;display:inline-block"></span>Size = endowment</span>
+      <span><span style="width:10px;height:10px;border-radius:50%;border:1.5px dashed #a3abbf;display:inline-block"></span>Closer to centre = earlier partner</span>
+    </div>
+    <div class="scrollcue">Scroll</div>
+  </div>
+</section>
+
+<section aria-labelledby="p1h">
+  <div class="part-head" id="part1">
+    <div class="eyebrow">Part 1</div>
+    <h2 id="p1h">How the network grew</h2>
+    <p>Partners appear in the year they first co-funded a program with DDF. The counters keep score.</p>
+  </div>
+  <div class="scrolly" id="scrolly">
+    <div class="steps" id="steps"></div>
+    <figure class="graphic" aria-label="Constellation of DDF funding partners (story view)">
+      <div class="counters" aria-live="polite">
+        <div class="counter"><div class="num" id="cYear">2008</div><div class="lab">Year</div></div>
+        <div class="counter"><div class="num" id="cProg">0</div><div class="lab">Programs</div></div>
+        <div class="counter"><div class="num" id="cPart">0</div><div class="lab">Partners</div></div>
+      </div>
+      <div class="chart" id="storyChart"></div>
+      <div class="legend" id="storyLegend"></div>
+    </figure>
+  </div>
+</section>
+
+<section id="explore" aria-labelledby="p3h">
+  <div class="part-head" style="padding-left:0;padding-right:0">
+    <div class="eyebrow">Part 3</div>
+    <h2 id="p3h">Explore the network yourself</h2>
+    <p>Hover a dot for details, click it to see its programs, then compare it with another funder. Filters dim what doesn't match, so every dot stays in place.</p>
+  </div>
+  <details class="filters" id="filters" open>
+  <summary>Search &amp; filters <span id="filtercount"></span></summary>
+  <div class="controls" role="group" aria-label="Filters">
+    <div class="ctl search">
+      <label for="q">Search funders</label>
+      <input id="q" type="search" list="funderlist" placeholder="e.g. Ford, Mellon…" autocomplete="off">
+      <datalist id="funderlist"></datalist>
+    </div>
+    <div class="ctl">
+      <span class="lab" id="arealab">Funding area</span>
+      <div class="chips" id="areachips" role="group" aria-labelledby="arealab"></div>
+    </div>
+    <div class="ctl">
+      <label for="yr">Joined by <span class="yearout" id="yrout">2026</span></label>
+      <input id="yr" type="range" min="2010" max="2026" step="1" value="2026">
+    </div>
+    <div class="ctl">
+      <label for="prog">Program</label>
+      <select id="prog"><option value="">All programs</option></select>
+    </div>
+    <div class="ctl">
+      <label for="endow">Endowment</label>
+      <select id="endow">
+        <option value="">Any (incl. not found)</option>
+        <option value="known">Endowment found</option>
+        <option value="big">$6 billion or more</option>
+        <option value="unknown">Not found</option>
+      </select>
+    </div>
+    <div class="ctl">
+      <span class="lab" id="speclab">Show only</span>
+      <div class="chips" role="group" aria-labelledby="speclab">
+        <button class="tog" id="tRepeat" aria-pressed="false">Repeat partners</button>
+        <button class="tog" id="tMulti" aria-pressed="false">Multi-area</button>
+      </div>
+    </div>
+    <div class="ctl"><span class="lab">&nbsp;</span><button class="btn" id="reset" style="min-height:36px;padding:6px 14px">Reset</button></div>
+  </div>
+  </details>
+  <div class="legend legend-explore" id="exploreLegend"></div>
+  <div class="explore-grid">
+    <div class="explore-chart" id="exploreChart">
+      <div class="chart-status" id="status" aria-live="polite"></div>
+      <div class="zoombar">
+        <button id="zin" aria-label="Zoom in">+</button>
+        <button id="zout" aria-label="Zoom out">−</button>
+        <button id="zreset" aria-label="Reset zoom" style="font-size:13px">⤢</button>
+      </div>
+      <div class="chart-hint">Scroll or pinch to zoom · drag to move · Tab to step through dots</div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section class="notes" id="notes" aria-labelledby="nh">
+  <h2 id="nh">Data, sources and limits</h2>
+  <p>This dataset was compiled for this project from public announcements (press releases, foundation pages and news coverage). It covers <b><span data-v="programs"></span> multi-funder programs</b> in which DDF is a named funder and <b><span data-v="partners"></span> distinct partner organizations</b>.</p>
+  <h3>Program funding vs. individual contributions</h3>
+  <p>"Program total" is the announced size of the whole program, shared by all its funders. It is <i>not</i> what any single foundation gave. Individual contributions are shown only where a source states them (DDF's $3.5M to Jazz Road and $6M to the Appalachian fund; Mellon's $5M seed for Artist Relief).</p>
+  <h3>Limitations</h3>
+  <ul>
+    <li><b>Not a complete census.</b> Collaborations without a public announcement naming DDF as a co-funder are missing, especially in child well-being and before 2017.</li>
+    <li><b>Endowments are patchy.</b> A figure was found for only <span data-v="with_endowment"></span> of <span data-v="partners"></span> partners, from one source (Wikipedia's list of wealthiest charitable foundations). Those figures are rounded and their as-of years differ. Partners with no figure are drawn as small rings; nothing was estimated. DDF's own endowment is not shown.</li>
+    <li><b>Program totals are missing</b> for 4 of 11 programs; those programs count toward partner numbers but not funding sums.</li>
+    <li><b>"Year joined"</b> means the year the program was announced, not necessarily when money moved. The Fund to Retain Clinical Scientists is dated 2021 (the funding call), and the Climate Resilience Fund 2017 (when DDF joined).</li>
+    <li><b>Partner types vary.</b> Most partners are private foundations, but the set includes health nonprofits (American Heart Association, American Cancer Society, Susan G. Komen), a corporate giving program (Amazon Literary Partnership) and a philanthropic investment firm (Omidyar Network). Two anonymous Appalachian fund donors are left out.</li>
+    <li><b>Areas</b> are assigned by program. Humanity AI fits none of DDF's traditional areas, so it gets its own: Technology &amp; society.</li>
+  </ul>
+  <h3>All programs</h3>
+  <div style="overflow-x:auto"><table class="data" id="progtable"></table></div>
+  <p style="color:var(--text-3);font-size:13px">Full dataset and the script that recomputes every number in this story: <code>data/ddf_network.json</code> and <code>data/verify.js</code> in this site's repository.</p>
+</section>
+</main>
+<footer>Built with D3.js · Data compiled from public sources, November 2026 · <a href="how-claude-built-this.html">How Claude built this</a></footer>
+
+<div class="tooltip" id="tooltip" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+(() => {
+const RAW = JSON.parse(document.getElementById('data').textContent);
+const AREA_ORDER = ['arts', 'tech', 'env', 'child', 'med'];   // ring order: every neighbour pair passes the colour-vision checks
+const AREA = Object.fromEntries(RAW.areas.map(a => [a.id, a.name]));
+const COLOR = { arts: '#e76624', tech: '#9887ef', env: '#00a888', child: '#d28e05', med: '#338ced' };
+const SHORT = { arts: 'Arts', tech: 'Tech & society', env: 'Environment', child: 'Child', med: 'Medical' };
+function clampText(t, W) {
+  const b = t.getBBox(); let dx = 0;
+  if (b.x < 6) dx = 6 - b.x; else if (b.x + b.width > W - 6) dx = W - 6 - (b.x + b.width);
+  if (dx) t.setAttribute('x', +t.getAttribute('x') + dx);
+}
+const PROG = Object.fromEntries(RAW.programs.map(p => [p.id, p]));
+const fmt$ = v => v == null ? '—' : v >= 1e9 ? `$${(v/1e9).toFixed(v % 1e9 ? 1 : 0)}B` : v >= 1e6 ? `$${+(v/1e6).toFixed(1)}M` : `$${d3.format(',')(v)}`;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DUR = reduced ? 0 : 700;
+
+/* ---------- build partners ---------- */
+const pmap = new Map();
+RAW.programs.forEach(p => p.partners.forEach(name => {
+  if (!pmap.has(name)) pmap.set(name, { name, programs: [], areas: [], first: 9999 });
+  const r = pmap.get(name);
+  r.programs.push(p.id);
+  if (!r.areas.includes(p.area)) r.areas.push(p.area);
+  r.first = Math.min(r.first, p.year);
+}));
+const partners = [...pmap.values()];
+partners.forEach((r, i) => {
+  r.id = 'n' + i;
+  r.areas.sort((a, b) => AREA_ORDER.indexOf(a) - AREA_ORDER.indexOf(b));
+  // the first area the partner worked in with DDF
+  r.primary = PROG[r.programs.slice().sort((a, b) => PROG[a].year - PROG[b].year)[0]].area;
+  r.endow = RAW.endowments[r.name] || null;
+  r.type = RAW.partner_types[r.name] || 'Foundation';
+  r.repeat = r.programs.length > 1;
+  r.multi = r.areas.length > 1;
+});
+
+/* ---------- stable layout (computed once) ---------- */
+// sectors sized by how many partners belong to each area (multi-area partners count half to each)
+const weight = Object.fromEntries(AREA_ORDER.map(a => [a, 0]));
+partners.forEach(r => r.areas.forEach(a => weight[a] += 1 / r.areas.length));
+const wsum = d3.sum(AREA_ORDER, a => Math.max(weight[a], 4));
+const GAP = 0.06; let ang = -Math.PI / 2 - (Math.max(weight.arts, 4) / wsum) * Math.PI * 2 / 2;
+const SECTOR = {};
+AREA_ORDER.forEach(a => {
+  const span = (Math.max(weight[a], 4) / wsum) * Math.PI * 2;
+  SECTOR[a] = { a0: ang + GAP / 2, a1: ang + span - GAP / 2, mid: ang + span / 2 };
+  ang += span;
+});
+const rYear = y => 0.30 + 0.66 * (y - 2008) / (2026 - 2008);
+const nodeR = r => r.endow ? Math.max(7, Math.sqrt(r.endow.value / 13.7e9) * 17) : 4.6;
+partners.forEach((r, i) => {
+  let theta;
+  if (r.multi) {
+    // sit on the boundary between its two (adjacent) sectors
+    const [a, b] = r.areas;
+    const s1 = SECTOR[a], s2 = SECTOR[b];
+    const ia = AREA_ORDER.indexOf(a), ib = AREA_ORDER.indexOf(b);
+    const forward = (ib - ia + 5) % 5 === 1;
+    theta = forward ? (s1.a1 + s2.a0) / 2 : (s2.a1 + s1.a0) / 2;
+  } else {
+    const s = SECTOR[r.primary];
+    const h = Array.from(r.name).reduce((acc, c) => (acc * 31 + c.charCodeAt(0)) >>> 0, 7);
+    theta = s.a0 + (s.a1 - s.a0) * (0.12 + 0.76 * ((h % 1000) / 1000));
+  }
+  const rr = rYear(r.first);
+  r.tx = Math.cos(theta) * rr; r.ty = Math.sin(theta) * rr;
+  r.x = r.tx; r.y = r.ty;
+});
+// relax collisions in a unit-circle space (assumes R≈320px), then freeze
+const sim = d3.forceSimulation(partners)
+  .force('x', d3.forceX(d => d.tx).strength(0.35))
+  .force('y', d3.forceY(d => d.ty).strength(0.35))
+  .force('c', d3.forceCollide(d => (nodeR(d) + 4) / 230))
+  .stop();
+for (let i = 0; i < 300; i++) sim.tick();
+partners.forEach(r => { r.ux = r.x; r.uy = r.y; });
+
+/* ---------- shared bits ---------- */
+const tooltip = document.getElementById('tooltip');
+function showTip(e, r, hint) {
+  const progs = r.programs.map(id => PROG[id].short).join(', ');
+  tooltip.innerHTML = `<b>${r.name}</b>
+    <div class="tt-row">${r.areas.map(a => AREA[a]).join(' + ')} · joined ${r.first}</div>
+    <div class="tt-row">${r.programs.length} program${r.programs.length > 1 ? 's' : ''}: ${progs}</div>
+    <div class="tt-row">Endowment: ${r.endow ? fmt$(r.endow.value) + (r.endow.asof !== 'n.d.' ? ` (${r.endow.asof})` : '') : 'not found'}</div>
+    ${r.type !== 'Foundation' ? `<div class="tt-row">${r.type}</div>` : ''}
+    ${hint ? `<div class="tt-hint">${hint}</div>` : ''}`;
+  tooltip.classList.add('on');
+  moveTip(e);
+}
+function moveTip(e) {
+  let x, y;
+  if (e && e.clientX != null) { x = e.clientX; y = e.clientY; }
+  else if (e && e.target) { const b = e.target.getBoundingClientRect(); x = b.right; y = b.top; }
+  const w = tooltip.offsetWidth, h = tooltip.offsetHeight;
+  tooltip.style.left = Math.min(innerWidth - w - 8, x + 14) + 'px';
+  tooltip.style.top = Math.max(8, Math.min(innerHeight - h - 8, y + 14)) + 'px';
+}
+function hideTip() { tooltip.classList.remove('on'); }
+
+function legendHTML() {
+  return AREA_ORDER.map(a => `<span class="key"><span class="sw" style="background:${COLOR[a]}"></span>${AREA[a]}</span>`).join('') +
+    `<span class="key"><span class="split"></span>Two areas</span>` +
+    `<span class="key"><span class="ring"></span>Endowment not found</span>`;
+}
+document.getElementById('storyLegend').innerHTML = legendHTML();
+document.getElementById('exploreLegend').innerHTML = legendHTML() + `<span class="key" style="color:var(--text-3)">Bigger dot = bigger endowment · closer to centre = earlier partner</span>`;
+
+/* ---------- constellation renderer ---------- */
+function Constellation(container, opts = {}) {
+  const el = d3.select(container);
+  const svg = el.append('svg').attr('class', 'constellation').attr('role', 'img')
+    .attr('aria-label', opts.label || 'Network of DDF funding partners');
+  const defs = svg.append('defs');
+  const g = defs.append('radialGradient').attr('id', 'ddfglow');
+  g.append('stop').attr('offset', '0%').attr('stop-color', '#fff').attr('stop-opacity', .55);
+  g.append('stop').attr('offset', '100%').attr('stop-color', '#fff').attr('stop-opacity', 0);
+  const root = svg.append('g');
+  const gGuides = root.append('g').attr('aria-hidden', 'true');
+  const gLinks = root.append('g').attr('aria-hidden', 'true');
+  const gNodes = root.append('g');
+  const gLabels = root.append('g').attr('aria-hidden', 'true');
+  const gDDF = root.append('g').attr('aria-hidden', 'true');
+  let W = 0, H = 0, R = 0, cx = 0, cy = 0, k = 1;
+  const pos = r => [cx + r.ux * R, cy + r.uy * R];
+
+  const links = gLinks.selectAll('line').data(partners, d => d.id).join('line').attr('class', 'link');
+  const nodes = gNodes.selectAll('g.node').data(partners, d => d.id).join('g').attr('class', 'node')
+    .attr('role', opts.interactive ? 'button' : null)
+    .attr('tabindex', opts.interactive ? 0 : null)
+    .attr('aria-label', d => `${d.name}. ${d.areas.map(a => AREA[a]).join(' and ')}. ${d.programs.length} program${d.programs.length > 1 ? 's' : ''} with DDF, first in ${d.first}.`);
+  nodes.append('circle').attr('class', 'hit');
+  nodes.each(function (d) {
+    const n = d3.select(this);
+    const r = nodeR(d);
+    if (d.multi) {
+      const arc = d3.arc().innerRadius(0).outerRadius(r);
+      n.append('path').attr('class', 'core').attr('d', arc({ startAngle: 0, endAngle: Math.PI })).attr('fill', COLOR[d.areas[1]]);
+      n.append('path').attr('class', 'core').attr('d', arc({ startAngle: Math.PI, endAngle: 2 * Math.PI })).attr('fill', COLOR[d.areas[0]]);
+      n.append('circle').attr('class', 'halo').attr('r', r).attr('fill', 'none').attr('stroke', 'none');
+    } else if (d.endow) {
+      n.append('circle').attr('class', 'core').attr('r', r).attr('fill', COLOR[d.primary]);
+    } else {
+      n.append('circle').attr('class', 'core').attr('r', r).attr('fill', COLOR[d.primary]).attr('fill-opacity', .22)
+        .attr('stroke', COLOR[d.primary]).attr('stroke-width', 1.6);
+    }
+  });
+  nodes.select('.hit').attr('r', d => Math.max(12, nodeR(d) + 6));
+
+  const ddf = gDDF;
+  ddf.append('circle').attr('class', 'ddf-glow').attr('r', 46);
+  ddf.append('circle').attr('class', 'ddf-core').attr('r', 11);
+  ddf.append('text').attr('class', 'ddf-lab').attr('text-anchor', 'middle').attr('y', 30).text('Doris Duke Foundation');
+
+  function layout() {
+    const b = container.getBoundingClientRect();
+    W = b.width; H = b.height;
+    cx = W / 2; cy = H / 2;
+    R = Math.max(120, Math.min(W, H) / 2 - (W < 500 ? 34 : 56));
+    svg.attr('viewBox', `0 0 ${W} ${H}`);
+    gGuides.selectAll('*').remove();
+    [2010, 2015, 2020, 2025].forEach(y => {
+      const rr = rYear(y) * R;
+      gGuides.append('circle').attr('class', 'yearring').attr('cx', cx).attr('cy', cy).attr('r', rr);
+      gGuides.append('text').attr('class', 'yearlab').attr('x', cx + 3).attr('y', cy - rr - 3).text(y);
+    });
+    AREA_ORDER.forEach(a => {
+      const s = SECTOR[a], rr = R + (W < 500 ? 18 : 26);
+      const x = cx + Math.cos(s.mid) * rr, y = cy + Math.sin(s.mid) * rr;
+      gGuides.append('text').attr('class', 'sectorlab').attr('fill', COLOR[a])
+        .attr('x', x).attr('y', y).attr('dy', '.35em')
+        .attr('text-anchor', Math.abs(Math.cos(s.mid)) < .3 ? 'middle' : Math.cos(s.mid) > 0 ? 'start' : 'end')
+        .style('font-size', W < 500 ? '10px' : null)
+        .text(W < 560 ? SHORT[a] : AREA[a])
+        .each(function () { clampText(this, W); });
+    });
+    links.attr('x1', cx).attr('y1', cy).attr('x2', d => pos(d)[0]).attr('y2', d => pos(d)[1]);
+    nodes.attr('transform', d => `translate(${pos(d)})`);
+    ddf.attr('transform', `translate(${cx},${cy})`);
+    drawLabels(currentLabels);
+  }
+
+  let currentLabels = [];
+  const shortName = n => n.replace(/^The /, '').replace(/ Foundation for the Visual Arts$/, ' Foundation').replace(/^David and Lucile /, '').replace(/^William and Flora /, '');
+  function drawLabels(list) {
+    currentLabels = list;
+    const t = d3.zoomTransform(svg.node());
+    const sel = gLabels.selectAll('text').data(list, d => d.id);
+    const merged = sel.join(
+      enter => enter.append('text').attr('class', 'nlabel').style('opacity', 0),
+      update => update,
+      exit => exit.transition().duration(DUR / 2).style('opacity', 0).remove()
+    );
+    const placed = [];
+    merged.each(function (d) {
+      const [x, y] = pos(d);
+      const el = d3.select(this).text(shortName(d.name)).style('font-size', `${12 / k}px`).style('stroke-width', `${4 / k}px`).attr('dy', '.35em');
+      let right = x >= cx;
+      const off = (nodeR(d) + 5) / k;
+      el.attr('text-anchor', right ? 'start' : 'end').attr('x', x + (right ? off : -off)).attr('y', y);
+      // flip to the other side if it would run off screen
+      const w = this.getComputedTextLength();
+      const sx = t.applyX(x);
+      if (right && sx + (off + w) * k > W - 4) { right = false; el.attr('text-anchor', 'end').attr('x', x - off); }
+      else if (!right && sx - (off + w) * k < 4) { right = true; el.attr('text-anchor', 'start').attr('x', x + off); }
+      placed.push({ el, d, x, y, w, right, ly: y });
+    });
+    // greedy vertical de-overlap per side
+    const h = 14 / k;
+    ['L', 'R'].forEach(side => {
+      const arr = placed.filter(p => (p.right ? 'R' : 'L') === side).sort((a, b) => a.y - b.y);
+      for (let i = 1; i < arr.length; i++) {
+        const prev = arr[i - 1], cur = arr[i];
+        const overlapX = side === 'R' ? Math.abs(cur.x - prev.x) < Math.max(prev.w, cur.w) : Math.abs(cur.x - prev.x) < Math.max(prev.w, cur.w);
+        if (overlapX && cur.ly - prev.ly < h) cur.ly = prev.ly + h;
+      }
+      arr.forEach(p => p.el.attr('y', p.ly));
+    });
+    merged.transition().duration(DUR / 2).style('opacity', 1);
+  }
+
+  // state: which visible, which highlighted
+  function setVisible(pred) {
+    nodes.classed('hidden', d => !pred(d));
+    links.classed('hidden', d => !pred(d));
+  }
+  function setHighlight(pred, labelPred) {
+    nodes.classed('dim', d => pred ? !pred(d) : false);
+    links.classed('dim', d => pred ? !pred(d) : false).classed('hl', d => pred ? pred(d) : false);
+    drawLabels(labelPred ? partners.filter(labelPred) : []);
+  }
+
+  // zoom (explore only)
+  let zoom = null;
+  if (opts.zoom) {
+    zoom = d3.zoom().scaleExtent([0.8, 6]).on('zoom', e => {
+      root.attr('transform', e.transform); k = e.transform.k;
+      gGuides.selectAll('text').style('font-size', function () { return this.classList.contains('sectorlab') ? `${12.5 / k}px` : `${11 / k}px`; });
+      ddf.select('text').style('font-size', `${13 / k}px`);
+      drawLabels(currentLabels);
+    });
+    svg.call(zoom).on('dblclick.zoom', null);
+  }
+
+  new ResizeObserver(() => layout()).observe(container);
+  layout();
+  return {
+    nodes, setVisible, setHighlight, drawLabels, svg,
+    zoomBy: f => zoom && svg.transition().duration(300).call(zoom.scaleBy, f),
+    zoomReset: () => zoom && svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity),
+    focusNode: d => {
+      if (!zoom) return;
+      const [x, y] = pos(d);
+      const t = d3.zoomIdentity.translate(W / 2, H / 2).scale(Math.max(k, 2)).translate(-x, -y);
+      svg.transition().duration(DUR).call(zoom.transform, t);
+    }
+  };
+}
+
+/* ---------- PART 1 + 2: story ---------- */
+const V = JSON.parse(JSON.stringify(window.__VERIFIED__));
+const byYear = y => ({
+  programs: RAW.programs.filter(p => p.year <= y).length,
+  partners: partners.filter(r => r.first <= y).length
+});
+const progBy = id => PROG[id];
+const chip = a => `<span class="chip"><i style="background:${COLOR[a]}"></i>${AREA[a]}</span>`;
+const totals = RAW.programs.filter(p => p.program_total).sort((a, b) => b.program_total - a.program_total);
+const maxTotal = totals[0].program_total;
+const fundingBars = totals.map(p => `<div class="mb ${p.id === 'humanityai' ? 'hl' : ''}"><span class="name">${p.short}</span><span class="bar" style="width:${Math.max(.5, p.program_total / maxTotal * 100)}%;background:${COLOR[p.area]}"></span><span class="val">${fmt$(p.program_total)}</span></div>`).join('');
+const partnerSorted = RAW.programs.slice().sort((a, b) => b.partners.length - a.partners.length);
+const partnerBars = partnerSorted.map(p => `<div class="mb ${p.id === 'artistrelief' ? 'hl' : ''}"><span class="name">${p.short}</span><span class="bar" style="width:${p.partners.length / partnerSorted[0].partners.length * 100}%;background:${COLOR[p.area]}"></span><span class="val">${p.partners.length}</span></div>`).join('');
+const artsN = partners.filter(r => r.areas.includes('arts')).length;
+const multiN = partners.filter(r => r.multi).length;
+const hai = PROG.humanityai, ar = PROG.artistrelief;
+const ford = pmap.get('Ford Foundation'), mellon = pmap.get('Mellon Foundation');
+const inProg = (...ids) => r => r.programs.some(id => ids.includes(id));
+const STEPS = [
+  { year: 2010, tag: '2010', title: 'It starts with one partner',
+    body: `DDF and the <b>Damon Runyon Cancer Research Foundation</b> jointly fund awards for young clinical investigators. ${chip('med')}`,
+    hl: inProg('runyon'), label: inProg('runyon') },
+  { year: 2018, tag: '2017–2018', title: 'Climate and jazz',
+    body: `DDF joins <b>MacArthur</b> in backing the Climate Resilience Fund, an idea <b>Kresge</b> helped develop ${chip('env')}. A year later it leads <b>Jazz Road</b> with $3.5M and brings in <b>Mellon</b> ${chip('arts')}.`,
+    hl: inProg('crf', 'jazzroad'), label: inProg('crf', 'jazzroad') },
+  { year: 2020, tag: '2020 · COVID-19', title: 'The pandemic brings a crowd',
+    body: `In April 2020, <b>${ar.partners.length} foundations</b> join DDF in <b>Artist Relief</b>, a $10M emergency fund for artists. The network jumps from ${byYear(2018).partners} to ${byYear(2020).partners} partners in a single program.`,
+    hl: inProg('artistrelief'), label: r => ['Mellon Foundation', 'Ford Foundation', 'Andy Warhol Foundation for the Visual Arts', 'Knight Foundation'].includes(r.name) },
+  { year: 2021, tag: '2021', title: 'Medicine and mountains',
+    body: `Five partners join a fund to keep clinical scientists with caregiving duties in research ${chip('med')}. Five more back the Open Space Institute's <b>Appalachian Landscapes Protection Fund</b>, where DDF put in $6M of an $18M goal ${chip('env')}.`,
+    hl: inProg('frcs', 'alpf'), label: inProg('frcs', 'alpf') },
+  { year: 2024, tag: '2024', title: 'Child well-being enters',
+    body: `<b>The Duke Endowment</b> and the <b>Aviv Foundation</b> join DDF's $33M <b>OPT-In for Families</b> initiative to refocus child welfare on prevention ${chip('child')}.`,
+    hl: inProg('optin'), label: inProg('optin') },
+  { year: 2026, tag: '2025–2026', title: 'Health research, AI and arts technology',
+    body: `Eight partners join a collective on pathways into health research. Nine join <b>Humanity AI</b> ${chip('tech')}. In 2026, <b>Artists Make Technology</b> and a new grant round with Ford connect the arts to technology. The full network: <b>${RAW.programs.length} programs, ${partners.length} partners</b>.`,
+    hl: inProg('blueprint', 'humanityai', 'amt', 'fordtech'), label: inProg('humanityai', 'amt') },
+  { part: 2 },
+  { year: 2026, tag: 'Finding 1', title: 'The arts dominate',
+    body: `<b>${artsN} of ${partners.length} partners (${Math.round(artsN / partners.length * 100)}%)</b> funded at least one arts program with DDF, more than all other areas. Most arrived through one COVID-era fund, Artist Relief.`,
+    hl: r => r.areas.includes('arts'), label: null },
+  { year: 2026, tag: 'Finding 2', title: 'Humanity AI dwarfs everything else',
+    body: `Humanity AI's $500M is <b>${Math.round(hai.program_total / d3.sum(totals, p => p.program_total) * 100)}%</b> of all stated program funding, and <b>${(hai.program_total / d3.sum(totals.filter(p => p.id !== 'humanityai'), p => p.program_total)).toFixed(1)}×</b> the other six programs with stated totals combined.<div class="minibars" aria-label="Program totals">${fundingBars}</div><span class="src">Program totals are shared by all funders, not one foundation's gift. 4 programs had no stated total.</span>`,
+    hl: inProg('humanityai'), label: inProg('humanityai') },
+  { year: 2026, tag: 'Finding 3', title: 'Small programs draw the most partners',
+    body: `Artist Relief was 2% the size of Humanity AI, yet drew <b>${ar.partners.length} partners</b> to Humanity AI's ${hai.partners.length}. Small, urgent funds let many modest funders take part.<div class="minibars" aria-label="Partners per program">${partnerBars}</div>`,
+    hl: inProg('artistrelief'), label: null },
+  { year: 2026, tag: 'Finding 4', title: 'Ford and Mellon keep coming back',
+    body: `<b>Ford</b> co-funded ${ford.programs.length} programs with DDF and <b>Mellon</b> ${mellon.programs.length}, the most of any partner. Both cross from the arts into Humanity AI. Only ${partners.filter(r => r.repeat).length} partners appear in more than one program.`,
+    hl: r => r.repeat, label: r => r.repeat },
+  { year: 2026, tag: 'Finding 5', title: 'The areas barely overlap',
+    body: `Only <b>${multiN} of ${partners.length} partners</b> work with DDF in two areas, and every one of those links runs through Humanity AI. No partner joins DDF in, say, both medical research and the arts. Each area is its own small cluster.`,
+    hl: r => r.multi, label: r => r.multi },
+  { year: 2026, tag: 'Your turn', title: 'Now explore it yourself',
+    body: `Search for a funder, filter by area or year, click a dot to see its programs, and compare two funders side by side.<p style="margin-top:12px"><a class="btn primary" href="#explore">Go to explore ↓</a></p>`,
+    hl: null, label: null }
+];
+const stepsEl = document.getElementById('steps');
+STEPS.forEach((s, i) => {
+  if (s.part === 2) {
+    const d = document.createElement('div');
+    d.className = 'step'; d.id = 'part2';
+    d.innerHTML = `<div class="card" style="border-color:#5a6590"><div class="tag" style="color:var(--focus)">Part 2</div><h3>What the network reveals</h3><p>The whole network is now visible. Keep scrolling: each finding lights up the partners it is about and dims the rest.</p></div>`;
+    d.dataset.i = i; stepsEl.appendChild(d); return;
+  }
+  const d = document.createElement('div');
+  d.className = 'step'; d.dataset.i = i;
+  d.innerHTML = `<div class="card"><div class="tag">${s.tag}</div><h3>${s.title}</h3><p>${s.body}</p></div>`;
+  stepsEl.appendChild(d);
+});
+
+const story = Constellation(document.getElementById('storyChart'), { label: 'Story view: DDF partners appear as you scroll' });
+story.nodes.on('mouseenter', (e, d) => showTip(e, d)).on('mousemove', moveTip).on('mouseleave', hideTip);
+let shownYear = 2008;
+function tweenCounter(id, to) {
+  const el = document.getElementById(id), from = +el.textContent;
+  if (reduced || from === to) { el.textContent = to; return; }
+  d3.select(el).transition().duration(DUR).tween('t', () => { const i = d3.interpolateRound(from, to); return t => el.textContent = i(t); });
+}
+function applyStep(i) {
+  const s = STEPS[i];
+  const year = s.part === 2 ? 2026 : s.year;
+  story.setVisible(r => r.first <= year);
+  story.setHighlight(s.part === 2 ? null : s.hl, s.part === 2 ? null : s.label);
+  const c = byYear(year);
+  tweenCounter('cYear', year); tweenCounter('cProg', c.programs); tweenCounter('cPart', c.partners);
+  shownYear = year;
+}
+story.setVisible(() => false);
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      document.querySelectorAll('.step').forEach(s => s.classList.toggle('active', s === en.target));
+      applyStep(+en.target.dataset.i);
+    }
+  });
+}, { rootMargin: '-45% 0px -45% 0px' });
+document.querySelectorAll('.step').forEach(s => obs.observe(s));
+
+/* ---------- PART 3: explore ---------- */
+if (matchMedia('(max-width: 860px)').matches) document.getElementById('filters').open = false;
+const ex = Constellation(document.getElementById('exploreChart'), { interactive: true, zoom: true, label: 'Explore view: DDF funding partners. Use Tab to move between partners and Enter to select.' });
+const state = { q: '', areas: new Set(AREA_ORDER), year: 2026, prog: '', endow: '', repeat: false, multi: false, sel: null, cmp: null };
+const areachips = document.getElementById('areachips');
+AREA_ORDER.forEach(a => {
+  const b = document.createElement('button');
+  b.className = 'tog'; b.setAttribute('aria-pressed', 'true'); b.dataset.a = a;
+  b.innerHTML = `<i style="background:${COLOR[a]}"></i>${AREA[a]}`;
+  b.title = 'Click to toggle. Double-click to show only this area.';
+  b.onclick = () => { state.areas.has(a) ? state.areas.delete(a) : state.areas.add(a); if (!state.areas.size) AREA_ORDER.forEach(x => state.areas.add(x)); sync(); };
+  b.ondblclick = () => { state.areas = new Set([a]); sync(); };
+  areachips.appendChild(b);
+});
+const dl = document.getElementById('funderlist');
+partners.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(r => { const o = document.createElement('option'); o.value = r.name; dl.appendChild(o); });
+const progSel = document.getElementById('prog');
+RAW.programs.forEach(p => { const o = document.createElement('option'); o.value = p.id; o.textContent = `${p.short} (${p.year})`; progSel.appendChild(o); });
+
+function matches(r) {
+  if (!r.areas.some(a => state.areas.has(a))) return false;
+  if (r.first > state.year) return false;
+  if (state.prog && !r.programs.includes(state.prog)) return false;
+  if (state.endow === 'known' && !r.endow) return false;
+  if (state.endow === 'unknown' && r.endow) return false;
+  if (state.endow === 'big' && !(r.endow && r.endow.value >= 6e9)) return false;
+  if (state.repeat && !r.repeat) return false;
+  if (state.multi && !r.multi) return false;
+  if (state.q && !r.name.toLowerCase().includes(state.q.toLowerCase())) return false;
+  return true;
+}
+function sync() {
+  document.querySelectorAll('#areachips .tog').forEach(b => b.setAttribute('aria-pressed', state.areas.has(b.dataset.a)));
+  document.getElementById('tRepeat').setAttribute('aria-pressed', state.repeat);
+  document.getElementById('tMulti').setAttribute('aria-pressed', state.multi);
+  document.getElementById('yrout').textContent = state.year;
+  const n = partners.filter(matches).length;
+  const filtered = n !== partners.length;
+  const labelPred = r => (matches(r) && (n <= 10 || (state.sel && r === state.sel) || (state.cmp && r === state.cmp))) || r === state.sel || r === state.cmp;
+  ex.setVisible(() => true);
+  ex.setHighlight(filtered ? matches : (state.sel ? (r => r === state.sel || r === state.cmp || sharesProgram(r, state.sel)) : null), labelPred);
+  ex.nodes.classed('sel', d => d === state.sel).classed('cmp', d => d === state.cmp);
+  ex.nodes.attr('tabindex', d => matches(d) ? 0 : -1);
+  const active = [state.q, state.areas.size < 5, state.year < 2026, state.prog, state.endow, state.repeat, state.multi].filter(Boolean).length;
+  document.getElementById('filtercount').textContent = active ? `· ${active} active` : '';
+  document.getElementById('status').textContent = filtered ? `Showing ${n} of ${partners.length} partners` : `${partners.length} partners · ${RAW.programs.length} programs`;
+  renderPanel();
+}
+const sharesProgram = (r, s) => s && r.programs.some(p => s.programs.includes(p));
+
+function progCard(id, extra = '') {
+  const p = PROG[id];
+  return `<div class="prog"><div class="pn"><i style="width:9px;height:9px;border-radius:50%;background:${COLOR[p.area]};display:inline-block"></i>${p.short}</div>
+    <div class="pm">${p.year} · ${AREA[p.area]} · ${p.partners.length + 1} funders incl. DDF</div>
+    <div class="pm">Program total: <b style="color:var(--text)">${p.program_total ? fmt$(p.program_total) : 'not stated'}</b>${p.ddf_contribution ? ` · DDF's own share: ${fmt$(p.ddf_contribution)}` : ''}</div>
+    <div class="pm">${p.program_total_note}</div>
+    <div class="pm"><a href="${p.source}" target="_blank" rel="noopener">Source</a> · <button class="linkbtn" data-prog="${id}">Show all its partners</button></div>${extra}</div>`;
+}
+function renderPanel() {
+  const P = document.getElementById('panel');
+  const s = state.sel;
+  if (!s) {
+    P.innerHTML = `<h3>Pick a funder</h3><div class="empty-hint"><ol>
+      <li><b>Hover</b> any dot for a quick summary.</li>
+      <li><b>Click</b> a dot (or Tab to it and press Enter) to see its programs here.</li>
+      <li>Then use <b>Compare</b> to see which programs two funders share.</li></ol>
+      <p>Try these:</p>
+      <p style="display:flex;flex-wrap:wrap;gap:6px">${['Ford Foundation', 'Mellon Foundation', 'MacArthur Foundation', 'Burroughs Wellcome Fund', 'The Duke Endowment'].map(n => `<button class="tog" data-pick="${n}">${n.replace(/^The /, '')}</button>`).join('')}</p>
+      <h4>Quick views</h4>
+      <p style="display:flex;flex-wrap:wrap;gap:6px"><button class="tog" data-quick="repeat">Repeat partners</button><button class="tog" data-quick="multi">Partners in two areas</button><button class="tog" data-quick="covid">Joined in 2020 or earlier</button></p></div>`;
+  } else {
+    const cmpOptions = partners.filter(r => r !== s).sort((a, b) => a.name.localeCompare(b.name)).map(r => `<option value="${r.id}" ${state.cmp === r ? 'selected' : ''}>${r.name}</option>`).join('');
+    let cmpHTML = '';
+    if (state.cmp) {
+      const c = state.cmp;
+      const both = s.programs.filter(p => c.programs.includes(p));
+      const onlyS = s.programs.filter(p => !c.programs.includes(p));
+      const onlyC = c.programs.filter(p => !s.programs.includes(p));
+      const li = arr => arr.length ? `<ul>${arr.map(id => `<li>${PROG[id].short}</li>`).join('')}</ul>` : '<span class="muted">None</span>';
+      cmpHTML = `<div class="cmpcols">
+        <div class="cmpbox" style="border-color:var(--focus)"><h5>In common (${both.length})</h5>${li(both)}</div>
+        <div class="cmpbox"><h5>Only ${s.name.replace(/^The /, '')}</h5>${li(onlyS)}</div>
+        <div class="cmpbox"><h5>Only ${c.name.replace(/^The /, '')}</h5>${li(onlyC)}</div></div>
+        <p class="muted" style="margin-top:8px">${both.length ? `They co-funded ${both.length === 1 ? 'one program' : both.length + ' programs'} together with DDF.` : 'These two never sat in the same DDF program.'}</p>
+        <button class="linkbtn" id="cmpclear">Clear comparison</button>`;
+    }
+    P.innerHTML = `<button class="linkbtn" id="back">← All funders</button>
+      <h3 style="margin-top:8px">${s.name}</h3>
+      <div>${s.areas.map(chip).join(' ')}</div>
+      <dl class="facts">
+        <dt>Type</dt><dd>${s.type}</dd>
+        <dt>First joined DDF</dt><dd>${s.first}</dd>
+        <dt>Programs with DDF</dt><dd>${s.programs.length}${s.repeat ? ' (repeat partner)' : ''}</dd>
+        <dt>Endowment</dt><dd>${s.endow ? fmt$(s.endow.value) + ` <span class="muted">(${s.endow.asof === 'n.d.' ? 'year not stated' : s.endow.asof}; Wikipedia)</span>` : '<span class="muted">Not found, not estimated</span>'}</dd>
+      </dl>
+      <h4>Programs</h4>${s.programs.map(id => progCard(id)).join('')}
+      <h4>Compare with another funder</h4>
+      <label class="sr-only" for="cmpsel">Compare with</label>
+      <select id="cmpsel" style="width:100%"><option value="">Choose a funder…</option>${cmpOptions}</select>
+      <div style="margin-top:10px">${cmpHTML}</div>`;
+  }
+  P.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => select(pmap.get(b.dataset.pick), true));
+  P.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => {
+    resetFilters(false);
+    if (b.dataset.quick === 'repeat') state.repeat = true;
+    if (b.dataset.quick === 'multi') state.multi = true;
+    if (b.dataset.quick === 'covid') { state.year = 2020; document.getElementById('yr').value = 2020; }
+    sync();
+  });
+  P.querySelectorAll('[data-prog]').forEach(b => b.onclick = () => { state.prog = b.dataset.prog; progSel.value = state.prog; sync(); });
+  const back = P.querySelector('#back'); if (back) back.onclick = () => { state.sel = null; state.cmp = null; sync(); };
+  const cs = P.querySelector('#cmpsel'); if (cs) cs.onchange = () => { state.cmp = partners.find(r => r.id === cs.value) || null; sync(); };
+  const cc = P.querySelector('#cmpclear'); if (cc) cc.onclick = () => { state.cmp = null; sync(); };
+}
+function select(r, focus) {
+  if (!r) return;
+  if (state.sel && r !== state.sel && compareMode) { state.cmp = r; compareMode = false; }
+  else { state.sel = r; state.cmp = null; }
+  sync();
+  if (focus) ex.focusNode(r);
+}
+let compareMode = false;
+ex.nodes
+  .on('mouseenter', (e, d) => showTip(e, d, state.sel && d !== state.sel ? 'Shift-click to compare with ' + state.sel.name.replace(/^The /, '') : 'Click to see its programs'))
+  .on('mousemove', moveTip).on('mouseleave', hideTip)
+  .on('focus', (e, d) => showTip(e, d, 'Press Enter to select')).on('blur', hideTip)
+  .on('click', (e, d) => { compareMode = e.shiftKey && !!state.sel; select(d); })
+  .on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); compareMode = e.shiftKey && !!state.sel; select(d); } });
+ex.svg.on('click', e => { if (e.target.tagName === 'svg') { state.sel = null; state.cmp = null; sync(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.sel) { state.sel = null; state.cmp = null; sync(); } });
+
+const q = document.getElementById('q');
+q.oninput = () => { state.q = q.value.trim(); sync(); const exact = pmap.get(q.value); if (exact) select(exact, true); };
+document.getElementById('yr').oninput = e => { state.year = +e.target.value; sync(); };
+progSel.onchange = () => { state.prog = progSel.value; sync(); };
+document.getElementById('endow').onchange = e => { state.endow = e.target.value; sync(); };
+document.getElementById('tRepeat').onclick = () => { state.repeat = !state.repeat; sync(); };
+document.getElementById('tMulti').onclick = () => { state.multi = !state.multi; sync(); };
+function resetFilters(all = true) {
+  Object.assign(state, { q: '', areas: new Set(AREA_ORDER), year: 2026, prog: '', endow: '', repeat: false, multi: false });
+  if (all) { state.sel = null; state.cmp = null; ex.zoomReset(); }
+  q.value = ''; document.getElementById('yr').value = 2026; progSel.value = ''; document.getElementById('endow').value = '';
+}
+document.getElementById('reset').onclick = () => { resetFilters(true); sync(); };
+document.getElementById('zin').onclick = () => ex.zoomBy(1.5);
+document.getElementById('zout').onclick = () => ex.zoomBy(1 / 1.5);
+document.getElementById('zreset').onclick = () => ex.zoomReset();
+sync();
+
+/* ---------- notes: numbers + table ---------- */
+document.querySelectorAll('[data-v]').forEach(el => el.textContent = { programs: RAW.programs.length, partners: partners.length, with_endowment: partners.filter(r => r.endow).length }[el.dataset.v]);
+document.getElementById('progtable').innerHTML = `<thead><tr><th>Program</th><th>Year</th><th>Area</th><th>Partners</th><th>Program total</th><th>Source</th></tr></thead><tbody>` +
+  RAW.programs.map(p => `<tr><td>${p.name}</td><td>${p.year}</td><td>${AREA[p.area]}</td><td class="num">${p.partners.length}</td><td class="num">${p.program_total ? fmt$(p.program_total) : 'not stated'}</td><td><a href="${p.source}" target="_blank" rel="noopener">link</a></td></tr>`).join('') + '</tbody>';
+
+/* ---------- consistency check against verify.js output ---------- */
+const checks = [
+  ['programs', RAW.programs.length, V.programs], ['partners', partners.length, V.partners],
+  ['arts partners', artsN, V.by_area.arts.partners], ['multi-area', multiN, V.multi_area_partners.length],
+  ['repeat', partners.filter(r => r.repeat).length, V.repeat_partners.length]
+];
+const bad = checks.filter(c => c[1] !== c[2]);
+if (bad.length) console.error('Mismatch with verified figures:', bad); else console.info('All story figures match data/verified_figures.json');
+
+/* ---------- progress bar + hero stars ---------- */
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, { passive: true });
+const cv = document.getElementById('starfield'), cx2 = cv.getContext('2d');
+function stars() {
+  cv.width = cv.offsetWidth * devicePixelRatio; cv.height = cv.offsetHeight * devicePixelRatio;
+  const rnd = d3.randomLcg(42);
+  for (let i = 0; i < 220; i++) {
+    cx2.fillStyle = `rgba(255,255,255,${0.15 + rnd() * 0.6})`;
+    cx2.beginPath(); cx2.arc(rnd() * cv.width, rnd() * cv.height, (rnd() * 1.3 + 0.3) * devicePixelRatio, 0, 7); cx2.fill();
+  }
+}
+stars(); addEventListener('resize', stars);
+})();
+</script>
+</body>
+</html>
