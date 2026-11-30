@@ -114,51 +114,51 @@ footer { border-top:1px solid var(--line); padding:20px; text-align:center; colo
 
 <section id="prompts">
   <h2>The conversation, prompt by prompt</h2>
-  <p>This visualization was built through a conversation with Claude. The assignment pointed to the prompts on the reference project's page, so prompts 1–7 retell that brief in plain words, as a series of requests. Prompts 8–10 are my own follow-ups. After each prompt is what Claude did with it.</p>
+  <p>This visualization was built through a conversation with Claude. The assignment pointed to the prompts on the reference project's page, so prompts 1–7 put that brief into my own simple words. Prompts 8–10 are my follow-ups. After each prompt is what Claude did with it.</p>
 
   <div class="chat">
     <div class="phase">Setting the goal</div>
-    <div class="msg me"><div class="who">Prompt 1</div><p>I'm studying the Doris Duke Foundation and the other foundations it funds programs with. A report or a static chart feels flat. Can you act as a designer, a data analyst and a front-end developer, and help me turn this into an interactive story? It should make sense to someone who knows nothing about philanthropy.</p></div>
+    <div class="msg me"><div class="who">Prompt 1</div><p>I'm studying the Doris Duke Foundation and who it funds with. Turn this into an interactive story that anyone can follow, even with no background in philanthropy.</p></div>
     <div class="msg ai"><div class="who">Claude</div><p>Because the reader is a newcomer, I kept the language plain all the way through: short headings like "The pandemic brings a crowd" and no jargon. The first screen explains how to read the dots before anything moves.</p></div>
 
     <div class="phase">The picture</div>
-    <div class="msg me"><div class="who">Prompt 2</div><p>Picture a night sky. Put the foundation in the middle and every partner as a dot around it, with a line back to the centre. Colour each dot by funding area, make bigger endowments bigger dots, and give partners that work in two areas two colours. Keep it dark, clean and simple.</p></div>
+    <div class="msg me"><div class="who">Prompt 2</div><p>Make it a night sky: the foundation in the middle, each partner a dot linked to it. Colour by funding area, size by endowment, and two colours if a partner works in two areas. Dark and simple.</p></div>
     <div class="msg ai"><div class="who">Claude</div><p>I gave each funding area its own slice of the sky, so a dot's position tells you its area as well as its colour, which helps colour-blind readers. Two-area partners are split dots sitting on the border between their two slices. Where no endowment figure exists, the dot is a small hollow ring instead of a guessed size.</p></div>
 
     <div class="phase">Part 1 · Growth</div>
-    <div class="msg me"><div class="who">Prompt 3</div><p>As people scroll, add each partner in the year it first teamed up with the foundation, so readers watch the network grow through COVID and up to Humanity AI. Show a running count of the year, the programs and the partners.</p></div>
+    <div class="msg me"><div class="who">Prompt 3</div><p>As people scroll, add partners in the year they joined, so they watch the network grow. Show counters for the year, programs and partners.</p></div>
     <div class="msg ai"><div class="who">Claude</div><p>Distance from the centre shows the year a partner joined, and faint rings mark 2010, 2015, 2020 and 2025. The growth stays visible even after the animation stops. The counters tick up as each step comes into view.</p></div>
 
     <div class="phase">Part 2 · Findings</div>
-    <div class="msg me"><div class="who">Prompt 4</div><p>Once the whole network is on screen, walk readers through what I found, one point at a time. Light up the funders each point is about, fade the rest, and add a short note. I want them to see that the arts dominate, that Humanity AI is huge, that small funds draw lots of partners, that Ford and Mellon keep coming back, and that the areas barely overlap.</p></div>
+    <div class="msg me"><div class="who">Prompt 4</div><p>Then show my main findings one at a time. Highlight the funders each one is about and fade the rest, with a short note.</p></div>
     <div class="msg ai"><div class="who">Claude</div><p>Each finding gets its own card. The dots it talks about stay bright and get name labels, and everything else fades. Money and partner counts are hard to judge from dots, so those two cards include a small bar chart.</p></div>
 
     <div class="phase">Part 3 · Explore</div>
-    <div class="msg me"><div class="who">Prompt 5</div><p>After the story, let people explore on their own. They should be able to search for a funder, filter by area, year, program and endowment, and spot repeat and cross-area partners. Hovering should show details, clicking should show programs, and they should be able to compare two funders and zoom around. Dots shouldn't jump around when filters change.</p></div>
+    <div class="msg me"><div class="who">Prompt 5</div><p>At the end, let people explore: search, filter, hover for details, click for programs, compare two funders and zoom. Don't let the dots move when filters change.</p></div>
     <div class="msg ai"><div class="who">Claude</div><p>Every dot's position is fixed once. Filters only fade dots that don't match, so the map never rearranges itself. Before anyone clicks, the side panel shows three numbered "how to use this" steps and one-click suggestions such as Ford and Mellon. A comparison shows three boxes: programs in common, programs only funder A joined, and programs only funder B joined. Zoom has visible + and − buttons, so nobody has to discover pinch-zoom.</p></div>
 
     <div class="phase">Getting the numbers right</div>
-    <div class="msg me"><div class="who">Prompt 6</div><p>Check every number yourself before you build anything. Don't make up endowments you can't find. Keep a whole program's budget separate from what any one funder gave. And be upfront about what the data can't show.</p></div>
+    <div class="msg me"><div class="who">Prompt 6</div><p>Check every number before you build. Don't guess missing endowments, and say clearly what the data can't show.</p></div>
     <div class="msg ai"><div class="who">Claude</div><p>I wrote a checking script before writing the page, and the story pulls its numbers from the data instead of typed-in values. Every program says "Program total" and lists an individual share only when a source states one. A "Data, sources and limits" section explains the gaps.</p></div>
 
     <div class="phase">Making it work everywhere</div>
-    <div class="msg me"><div class="who">Prompt 7</div><p>Keep it to one HTML file using D3, and make sure it works on a phone too. I want smooth animations, readable text and controls anyone can use. Don't add anything that isn't needed.</p></div>
+    <div class="msg me"><div class="who">Prompt 7</div><p>Keep it to one HTML file with D3 that also works on a phone. Smooth, readable and easy to use, nothing extra.</p></div>
     <div class="msg ai"><div class="who">Claude</div><p>Every control has a label, the dots can be reached with the Tab key, and animations switch off for people who ask their device to reduce motion. On phones the chart fills the screen, story cards slide over its lower edge, and the filters fold into a single "Search &amp; filters" button.</p></div>
 
     <div class="phase">My follow-ups</div>
-    <div class="msg me"><div class="who">Prompt 8</div><p>This isn't for my statistics project. It's for my data visualization course, so start over from scratch.</p></div>
+    <div class="msg me"><div class="who">Prompt 8</div><p>This is for my data visualization course, not my stats project. Start over.</p></div>
     <div class="msg ai"><div class="who">Claude</div><p>I set the earlier draft aside. No dataset came with the assignment, so I gathered public announcements of programs the foundation co-funded, kept a source link for every one, and rebuilt the visualization around that data.</p></div>
 
-    <div class="msg me"><div class="who">Prompt 9</div><p>Go through my professor's instructions and tell me what's still missing.</p></div>
-    <div class="msg ai"><div class="who">Claude</div><p>Two things were left: publishing to GitHub Pages, and showing more clearly how the prompts shaped the design. That led to this page. I also made the page say plainly that the starting brief came from the reference project.</p></div>
+    <div class="msg me"><div class="who">Prompt 9</div><p>Check my professor's instructions and tell me what's missing.</p></div>
+    <div class="msg ai"><div class="who">Claude</div><p>Two things were left: publishing to GitHub Pages, and showing more clearly how the prompts shaped the design. I also made this page say plainly that the starting brief came from the reference project.</p></div>
 
-    <div class="msg me"><div class="who">Prompt 10</div><p>Make the prompts page more like the reference, and write the prompts in natural language.</p></div>
+    <div class="msg me"><div class="who">Prompt 10</div><p>Make the prompts page like the reference, in simple natural language.</p></div>
     <div class="msg ai"><div class="who">Claude</div><p>I rewrote this section as the conversation you're reading: each request in everyday words, followed by what it changed.</p></div>
   </div>
 
   <details class="original">
     <summary>The original brief from the reference project's prompt page</summary>
-    <p>Prompts 1–7 above retell this brief in plain words. Here are its main requirements:</p>
+    <p>Prompts 1–7 above are this brief in my own words. Here are its main requirements:</p>
     <ul>
       <li><b>Role:</b> data visualization designer, data analyst and front-end developer, for readers with no background in philanthropy.</li>
       <li><b>Picture:</b> a constellation with the foundation at the centre and partners as dots. Colour shows funding area, size shows endowment, partners in two areas get two colours, every partner links to the centre, and the background is dark and minimal.</li>
@@ -217,7 +217,7 @@ footer { border-top:1px solid var(--line); padding:20px; text-align:center; colo
   <div class="statement">
     <h3>AI use statement</h3>
     <p><b>Tools.</b> I used Claude (Anthropic, Opus 5.5) in the Claude app's agent workspace, which is built on Claude Code, to research, write and test this visualization. The page uses HTML, CSS, JavaScript and D3.js v7. Testing used Node.js, Playwright with headless Chrome, and a colour-vision palette validator. The site is published with GitHub Pages.</p>
-    <p><b>Key prompts.</b> Using the reference project's prompts as a model, I gave Claude a structured brief that set its role (designer, analyst and front-end developer) and the audience (readers with no background in philanthropy). The brief described the constellation metaphor and its encodings, a three-part structure (scroll-driven growth, highlighted findings, free exploration) and data-accuracy rules: verify every number, never invent endowments, separate program totals from individual contributions. It also set the technical requirements (one HTML file, mobile-friendly, accessible). The full prompts are on this page.</p>
+    <p><b>Key prompts.</b> Using the reference project's prompts as a model, I guided Claude with short, plain-language prompts. They covered who the audience is (people with no background in philanthropy), the constellation picture and what colour and size mean, and the three parts of the story (growth, findings, exploration). They also set accuracy rules (check every number, never guess endowments, keep program totals separate from what one funder gave) and technical needs (one HTML file that works on phones and is easy to use). The full prompts are on this page.</p>
     <p><b>Verifying accuracy.</b> Every program links to its public source. A script recomputes every number in the story from the dataset, and the page checks itself against that output when it loads. Missing figures are shown as missing, and the limitations are listed on the main page.</p>
     <p><b>Verifying usability.</b> The page was tested by script in desktop and phone-sized browsers covering scrolling, search, filters, comparison and zoom. The screenshots were reviewed and six problems were fixed, listed above. Controls are keyboard accessible and motion is reduced for readers who request it.</p>
     <p><b>My role.</b> I acted as the project's director and reviewer. Claude wrote the code and gathered the data, but I set the direction, kept it focused on our course, and decided to use independently sourced data. I checked the work against the assignment and asked for changes, set up the GitHub repository and published the site. The biggest lesson was that clear, plain-language prompts that name the audience and the purpose shape the design as much as the technical instructions do.</p>

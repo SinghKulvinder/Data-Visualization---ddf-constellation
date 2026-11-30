@@ -9,13 +9,10 @@ An interactive visual story of the Doris Duke Foundation's collaborative funding
 - `data/verified_figures.json` — output of the check above
 - `src/index.template.html` + `build.js` — source of `index.html` (`node build.js` re-verifies the data and rebuilds)
 
-## Publish on GitHub Pages
+## Live site
 
-1. On github.com, create a new **public** repository (for example `ddf-constellation`).
-2. Click **Add file → Upload files**, drag in everything from this folder (keep the `data` and `src` folders), and click **Commit changes**.
-3. Go to **Settings → Pages**. Under *Build and deployment*, set **Source: Deploy from a branch**, **Branch: main**, folder **/ (root)**, then **Save**.
-4. After a minute or two the page shows your link: `https://<your-username>.github.io/ddf-constellation/`.
-5. Open the link on your computer and phone to confirm it loads.
+- Visualization: https://singhkulvinder.github.io/Data-Visualization---ddf-constellation/
+- How Claude built this: https://singhkulvinder.github.io/Data-Visualization---ddf-constellation/how-claude-built-this.html
 
 ## Data notes
 
